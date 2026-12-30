@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Cup — A Noir Detective Mystery</title>
+<style>
+:root{--ink:#0a0d12;--panel:#121923;--panel2:#182331;--gold:#d7b46a;--muted:#91a0ad;--paper:#e9dfc8;--red:#a84d4d;--line:#344454}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#263443 0,#0a0d12 55%);color:#e9edf0;font:15px/1.45 Georgia,serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1400px;margin:auto;padding:18px}.mast{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #344454;padding:8px 4px 16px;margin-bottom:16px}.eyebrow{font:700 10px/1.2 Arial,sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}.mast h1{font-size:clamp(25px,4vw,42px);letter-spacing:2px;margin:4px 0 0;font-weight:normal}.mast p{margin:2px 0;color:var(--muted);font-style:italic}.status{border:1px solid #59636b;padding:8px 12px;color:var(--gold);font:11px Arial;letter-spacing:1px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.85fr);gap:16px;align-items:start}.scene-wrap,.side{background:linear-gradient(145deg,#18222d,#0e141c);border:1px solid var(--line);box-shadow:0 18px 50px #0008}.scene-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line)}.scene-head h2{font-size:17px;font-weight:normal;margin:0}.scene-head span{font:10px Arial;letter-spacing:1.5px;color:var(--muted)}.scene{position:relative;overflow:hidden;background:#0c1119}.scene svg{display:block;width:100%;height:auto;min-height:320px}.hotspot{cursor:pointer;outline:none}.hotspot .hit{fill:#fff;fill-opacity:.001;stroke:transparent;stroke-width:3;transition:.2s}.hotspot:hover .hit,.hotspot:focus .hit{fill:#e9c77a;fill-opacity:.13;stroke:var(--gold);stroke-dasharray:5 4}.hotspot.found .hit{stroke:#83b6a2;stroke-opacity:.6;stroke-dasharray:2 5}.hotspot text{font: bold 11px Arial;letter-spacing:1px;fill:#f5dfaa;opacity:0;pointer-events:none}.hotspot:hover text,.hotspot:focus text{opacity:1}.scene-tip{position:absolute;left:12px;bottom:12px;background:#070b10d9;border:1px solid #59636b;padding:8px 11px;font:11px Arial;color:#d4d9dd;pointer-events:none}.side{padding:14px}.detective{display:flex;gap:12px;align-items:center;padding-bottom:13px;border-bottom:1px solid var(--line)}.portrait{width:65px;height:76px;flex:none;border:1px solid var(--gold);background:linear-gradient(155deg,#45515a,#141b24);display:grid;place-items:center;position:relative}.portrait svg{width:55px;height:68px}.detective h3{margin:0;font-size:17px;font-weight:normal}.detective small{color:var(--gold);font:10px Arial;letter-spacing:1.5px}.detective p{margin:4px 0 0;color:var(--muted);font-size:12px}.tabs{display:flex;gap:5px;margin:14px 0}.tab{flex:1;background:#101720;border:1px solid var(--line);padding:9px 5px;color:#aab5bd;font:11px Arial;letter-spacing:1px;text-transform:uppercase}.tab.active{background:#273342;border-color:var(--gold);color:var(--gold)}.tab-panel{min-height:220px}.section-title{font:10px Arial;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin:4px 0 10px}.evidence-list{display:grid;gap:7px}.evidence{padding:9px 10px;background:#0d141c;border-left:2px solid #739c8c}.evidence b{display:block;color:#e8d6aa;font-size:13px;font-weight:normal}.evidence span{display:block;color:#9eabb5;font:11px/1.4 Arial;margin-top:3px}.empty{color:#7e8b96;font-style:italic;font-size:13px;padding:14px 2px}.suspect{padding:10px 0;border-bottom:1px solid #293644}.suspect:last-child{border:0}.suspect strong{color:#e7d5ad;font-size:14px;font-weight:normal}.suspect p{margin:4px 0;color:#a9b4bd;font:12px/1.5 Arial}.suspect em{color:#c68d7d;font-style:normal}.bottom{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 15px;border-top:1px solid var(--line);align-items:center}.progress{font:11px Arial;color:var(--muted)}.progress b{color:var(--gold)}.gold-btn{border:1px solid var(--gold);background:linear-gradient(#3a3020,#211d17);color:#f3d58e;padding:11px 17px;font:11px Arial;letter-spacing:1.5px;text-transform:uppercase}.gold-btn:hover{background:#594522}.mutebtn{background:transparent;border:1px solid var(--line);padding:8px 11px;color:#b7c0c7;font:10px Arial;letter-spacing:1px}.modal-back{position:fixed;inset:0;background:#020509d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.show{display:flex}.modal{width:min(520px,100%);background:linear-gradient(145deg,#1b2733,#0d131b);border:1px solid var(--gold);box-shadow:0 25px 90px #000;padding:22px;max-height:90vh;overflow:auto}.modal h2{font-size:23px;font-weight:normal;color:#efd69b;margin:0 0 8px}.modal p{color:#bdc6cd;font-size:14px}.modal label{display:block;color:var(--gold);font:10px Arial;letter-spacing:1.5px;margin:15px 0 6px}.modal select{width:100%;background:#0b1118;color:#e8edf0;border:1px solid #526171;padding:11px}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.modal-actions button{padding:10px 14px}.plain{background:#18222c;border:1px solid #485766}.feedback{margin-top:12px;color:#f0d28e;font-style:italic;min-height:20px}.footer{text-align:center;color:#687783;font:10px Arial;letter-spacing:1px;margin:16px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{order:2}.scene svg{min-height:0}.tab-panel{min-height:160px}.mast{align-items:flex-start}.status{font-size:9px;padding:7px}}
+@media(max-width:480px){.shell{padding:9px}.mast{gap:8px}.mast p{font-size:12px}.status{max-width:105px;text-align:center}.scene-head{align-items:flex-start;flex-direction:column}.bottom{grid-template-columns:1fr}.gold-btn{width:100%}.side{padding:11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="mast"><div><div class="eyebrow">A Blackwood House Mystery</div><h1>THE LAST CUP</h1><p>A locked-room case in three acts.</p></div><div class="status">CASE FILE 07 · OPEN</div></header>
+<main class="layout">
+<section class="scene-wrap">
+<div class="scene-head"><h2>01 / The Collector’s Study</h2><span>BLACKWOOD HOUSE · 11:47 PM</span></div>
+<div class="scene">
+<svg viewBox="0 0 900 570" role="img" aria-label="Illustrated dark Victorian study with desk, fireplace, window and objects">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#26313a"/><stop offset="1" stop-color="#111923"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#624832"/><stop offset="1" stop-color="#241b18"/></linearGradient>
+ <radialGradient id="fire"><stop stop-color="#ffcb71"/><stop offset=".4" stop-color="#b95d2c"/><stop offset="1" stop-color="#321c1a"/></radialGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#172d40"/><stop offset="1" stop-color="#080f1b"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<rect width="900" height="570" fill="url(#wall)"/>
+<rect x="18" y="18" width="864" height="535" fill="none" stroke="#6a5540" stroke-width="7"/>
+<path d="M0 445H900V570H0Z" fill="#171719"/><path d="M0 454H900" stroke="#6a4c35" stroke-width="8"/>
+<!-- wallpaper panels -->
+<g stroke="#39434a" stroke-width="2" fill="none" opacity=".55"><path d="M55 30V420M250 30V420M450 30V420M650 30V420M845 30V420"/><path d="M20 210H880"/></g>
+<!-- window -->
+<rect x="70" y="65" width="205" height="255" fill="#101923" stroke="#876b4d" stroke-width="12"/>
+<rect x="84" y="79" width="177" height="227" fill="url(#glass)"/>
+<path d="M172 80V305M85 191H260" stroke="#806747" stroke-width="8"/>
+<circle cx="220" cy="120" r="27" fill="#d4d0b5" opacity=".75"/><path d="M90 280L150 215L184 260L218 220L258 282" fill="#17222a"/>
+<path d="M75 55L65 330M270 55L282 330" stroke="#a07b50" stroke-width="7"/>
+<!-- fireplace -->
+<rect x="610" y="105" width="220" height="300" fill="#17191c" stroke="#786047" stroke-width="12"/>
+<rect x="635" y="175" width="170" height="210" fill="#080b0e" stroke="#41352b" stroke-width="8"/>
+<ellipse cx="720" cy="320" rx="80" ry="75" fill="#a74d26" opacity=".35" filter="url(#glow)"/>
+<path d="M666 360Q650 300 700 250Q692 310 725 280Q745 245 754 310Q795 340 770 365Z" fill="url(#fire)"/>
+<path d="M590 100H850V120H590Z" fill="#876747"/><g fill="#927653"><rect x="625" y="76" width="52" height="28"/><rect x="698" y="69" width="42" height="35"/><rect x="770" y="77" width="48" height="27"/></g>
+<!-- bookshelf -->
+<rect x="320" y="55" width="220" height="190" fill="#211a17" stroke="#76573d" stroke-width="9"/>
+<path d="M330 135H530M330 200H530" stroke="#98714a" stroke-width="7"/>
+<g><rect x="340" y="75" width="18" height="55" fill="#6c3430"/><rect x="363" y="67" width="24" height="63" fill="#314b4d"/><rect x="392" y="82" width="18" height="48" fill="#8b6943"/><rect x="418" y="72" width="22" height="58" fill="#6b5145"/><rect x="449" y="78" width="28" height="52" fill="#36465a"/><rect x="485" y="68" width="18" height="62" fill="#8b493c"/><rect x="342" y="146" width="27" height="48" fill="#354c48"/><rect x="377" y="145" width="17" height="49" fill="#9a7446"/><rect x="400" y="151" width="25" height="43" fill="#5c3c39"/><rect x="433" y="143" width="18" height="51" fill="#34445b"/><rect x="460" y="150" width="25" height="44" fill="#876344"/><rect x="493" y="145" width="23" height="49" fill="#4b5548"/></g>
+<!-- desk -->
+<path d="M280 330H590L620 365H250Z" fill="#7a5737" stroke="#2c211b" stroke-width="7"/>
+<path d="M275 365H600L580 520H300Z" fill="url(#wood)" stroke="#171312" stroke-width="8"/>
+<rect x="345" y="388" width="185" height="68" fill="#34251d" stroke="#956d45" stroke-width="5"/>
+<circle cx="438" cy="422" r="5" fill="#d5b26e"/>
+<path d="M320 480H570" stroke="#926a43" stroke-width="4"/>
+<!-- desk lamp -->
+<path d="M520 325L545 255L570 325" fill="none" stroke="#b08a52" stroke-width="8"/><path d="M525 258Q545 220 575 258Z" fill="#b28b54"/><ellipse cx="550" cy="330" rx="85" ry="30" fill="#e9bb6b" opacity=".10" filter="url(#glow)"/>
+<!-- rug -->
+<path d="M190 470Q450 420 730 470L790 560H120Z" fill="#2c3033" stroke="#8a6c4b" stroke-width="5"/><path d="M210 492Q450 452 710 492L740 540H170Z" fill="none" stroke="#70543c" stroke-width="3"/>
+<!-- chair -->
+<path d="M385 440Q380 400 430 400Q480 400 480 440L470 500H395Z" fill="#56362d" stroke="#241b19" stroke-width="7"/>
+<!-- cup -->
+<ellipse cx="365" cy="319" rx="27" ry="10" fill="#c8b99a"/><path d="M338 316Q340 347 365 347Q389 347 391 316Z" fill="#ded4bf" stroke="#786e5c" stroke-width="3"/><path d="M389 320Q420 310 412 337Q405 348 390 340" fill="none" stroke="#cfc3aa" stroke-width="7"/>
+<path d="M350 318Q365 312 380 318" stroke="#5d392a" stroke-width="5"/>
+<!-- pocket watch -->
+<circle cx="295" cy="388" r="25" fill="#b8a56f" stroke="#453b2b" stroke-width="5"/><circle cx="295" cy="388" r="17" fill="#1c2429" stroke="#e2c98b" stroke-width="2"/><path d="M295 388L306 377M295 388L286 380" stroke="#e4d3a7" stroke-width="2"/><path d="M290 363L294 353" stroke="#c6ae73" stroke-width="5"/>
+<!-- safe -->
+<rect x="730" y="420" width="105" height="110" fill="#3a4145" stroke="#a18a65" stroke-width="6"/><rect x="744" y="434" width="77" height="80" fill="#20282c" stroke="#677177" stroke-width="3"/><circle cx="783" cy="473" r="23" fill="#101519" stroke="#b59a66" stroke-width="5"/><circle cx="783" cy="473" r="5" fill="#c7b17b"/><path d="M783 450V463" stroke="#c7b17b" stroke-width="3"/>
+<!-- painting -->
+<rect x="345" y="265" width="120" height="58" fill="#392c24" stroke="#97734d" stroke-width="7"/><path d="M357 310L380 278L397 298L420 273L452 311Z" fill="#59656a"/>
+<!-- hotspot regions -->
+<g class="hotspot" data-id="cup" tabindex="0" role="button" aria-label="Inspect overturned teacup"><rect class="hit" x="325" y="290" width="100" height="72" rx="8"/><text x="330" y="286">TEACUP</text></g>
+<g class="hotspot" data-id="note" tabindex="0" role="button" aria-label="Inspect desk drawer"><rect class="hit" x="335" y="378" width="205" height="90" rx="8"/><text x="345" y="375">DESK DRAWER</text></g>
+<g class="hotspot" data-id="watch" tabindex="0" role="button" aria-label="Inspect shattered pocket watch"><rect class="hit" x="263" y="355" width="65" height="70" rx="8"/><text x="250" y="350">POCKET WATCH</text></g>
+<g class="hotspot" data-id="safe" tabindex="0" role="button" aria-label="Inspect wall safe"><rect class="hit" x="718" y="410" width="130" height="130" rx="8"/><text x="760" y="405">WALL SAFE</text></g>
+<g class="hotspot" data-id="fire" tabindex="0" role="button" aria-label="Inspect fireplace"><rect class="hit" x="610" y="165" width="220" height="240" rx="8"/><text x="680" y="160">FIREPLACE</text></g>
+<g class="hotspot" data-id="window" tabindex="0" role="button" aria-label="Inspect window latch"><rect class="hit" x="60" y="55" width="225" height="285" rx="8"/><text x="125" y="48">WINDOW LATCH</text></g>
+<g class="hotspot" data-id="books" tabindex="0" role="button" aria-label="Inspect bookcase"><rect class="hit" x="310" y="45" width="240" height="205" rx="8"/><text x="380" y="40">BOOKCASE</text></g>
+</svg>
+<div class="scene-tip" id="tip">Select an object to inspect it · Gold outlines reveal points of interest</div>
+</div>
+<div class="bottom"><div class="progress" id="progress"><b>0 / 7</b> discoveries logged · Search the study carefully.</div><button class="gold-btn" id="solveBtn">Solve the Case</button></div>
+</section>
+<aside class="side">
+<div class="detective"><div class="portrait"><svg viewBox="0 0 60 75" aria-label="Detective portrait"><path d="M8 72Q8 42 30 40Q52 42 52 72Z" fill="#18212a"/><path d="M17 42L14 23Q15 5 31 6Q48 7 47 26L43 44L31 52Z" fill="#bd9877"/><path d="M12 25Q8 2 32 2Q55 4 49 28L43 20L18 20Z" fill="#17191d"/><path d="M17 24Q29 18 44 24L43 40Q31 53 20 40Z" fill="#c49a79"/><path d="M20 31H26M35 31H41" stroke="#242226" stroke-width="3"/><path d="M27 42Q31 45 36 42" stroke="#754b43" fill="none"/><path d="M8 72L18 48L30 57L43 48L52 72Z" fill="#26333c"/><path d="M22 51L30 60L38 51" fill="none" stroke="#c4a16c" stroke-width="2"/></svg></div><div><small>LEAD INVESTIGATOR</small><h3>Detective Mara Voss</h3><p>“Every room tells a story.<br>Every story leaves something out.”</p></div></div>
+<div class="tabs"><button class="tab active" data-tab="evidence">Notebook</button><button class="tab" data-tab="suspects">Suspects</button></div>
+<div class="tab-panel" id="evidencePanel"><div class="section-title">Evidence notebook</div><div class="empty" id="empty">No evidence yet. Start with the objects that look out of place.</div><div class="evidence-list" id="evidenceList"></div></div>
+<div class="tab-panel" id="suspectsPanel" hidden><div class="section-title">Persons of interest</div>
+<div class="suspect"><strong>01 · Clara Wren — Secretary</strong><p>Alibi: Says she was cataloguing letters in the west gallery.</p><p><em>Motive:</em> The victim had discovered irregularities in the household accounts.</p></div>
+<div class="suspect"><strong>02 · Adrian Blackwood — Nephew</strong><p>Alibi: Claims he was in the billiard room with the guests.</p><p><em>Motive:</em> Deep debts and a recently altered inheritance.</p></div>
+<div class="suspect"><strong>03 · Dr. Elias Vale — Physician</strong><p>Alibi: Says he was tending to a guest with a headache.</p><p><em>Motive:</em> The collector planned to expose his forged antiquities.</p></div>
+</div>
+<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;align-items:center"><span class="section-title" style="margin:0">Atmosphere</span><button class="mutebtn" id="muteBtn">♫ SOUND ON</button></div>
+</aside>
+</main>
+<div class="footer">A FICTIONAL CASE · LOOK CLOSELY, THINK CLEARLY, TRUST THE EVIDENCE</div>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Inspection</h2><div id="modalBody"></div><div class="modal-actions"><button class="plain" id="closeModal">Close</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+let found=new Set(),safeOpen=false,muted=false,audioCtx=null,ambience=null,ambienceGain=null;
+const clues={
+cup:{title:"The overturned teacup",text:"A faint residue clings to the porcelain. The coroner’s preliminary note says the victim’s tea was tampered with. The cup was placed on the desk after the study was supposedly locked.",evidence:"The victim’s tea was tampered with; the cup was moved after the room was secured."},
+note:{title:"A folded note in the desk drawer",text:"A torn scrap is tucked beneath the drawer lining. In hurried handwriting: “The year the collection began. Four figures. Don’t let C. find the ledger.” A tiny embossed mark reads 1937.",evidence:"A hidden note gives the safe combination: 1937. It warns about someone identified as C."},
+watch:{title:"The shattered pocket watch",text:"The watch stopped at 11:17. Its cracked glass is caught beneath the desk leg, but the chain is unbroken. The damage looks staged to suggest a struggle.",evidence:"The pocket watch was deliberately made to look like evidence of a struggle."},
+fire:{title:"The cold fireplace",text:"Among the ashes is a half-burned corner of a household ledger. The visible line reads: “C. Wren — duplicate entries.” Someone tried to destroy a paper trail.",evidence:"A burned ledger fragment links C. Wren to duplicate household accounts."},
+window:{title:"The window latch",text:"The latch is fastened from the inside and dust lies undisturbed along the sill. There is no sign anyone entered or left through the window. The locked-room puzzle is likely a distraction.",evidence:"The window was never used; the locked room was not breached this way."},
+books:{title:"The bookcase",text:"A thin volume sits backwards among the collector’s catalogues. Inside is a pencilled appointment card: “C.W. — study, 11:00. Bring the revised accounts.”",evidence:"Clara Wren had a private appointment in the study shortly before the death."},
+safe:{title:"The wall safe",text:"",evidence:""}
+};
+function sound(type){if(muted)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);let now=audioCtx.currentTime;o.type="sine";o.frequency.setValueAtTime(type==="discover"?660:240,now);o.frequency.exponentialRampToValueAtTime(type==="discover"?990:120,now+.18);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(type==="discover"?.09:.045,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+.3);o.start(now);o.stop(now+.32)}catch(e){}}
+function startAmbience(){if(muted)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(ambience)return;ambience=audioCtx.createOscillator();ambienceGain=audioCtx.createGain();let filter=audioCtx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=180;ambience.type="triangle";ambience.frequency.value=48;ambienceGain.gain.value=.018;ambience.connect(filter);filter.connect(ambienceGain);ambienceGain.connect(audioCtx.destination);ambience.start()}catch(e){}}
+function stopAmbience(){if(ambience){try{ambience.stop()}catch(e){}ambience=null}}
+function addEvidence(id){if(found.has(id))return;found.add(id);let c=clues[id];let div=document.createElement("div");div.className="evidence";div.innerHTML=`<b>${c.title}</b><span>${c.evidence}</span>`;$("#evidenceList").appendChild(div);$("#empty").style.display="none";$(".progress").innerHTML=`<b>${found.size} / 7</b> discoveries logged · ${found.size>=5?"The pattern is emerging.":"Keep examining the study."}`;document.querySelector(`.hotspot[data-id="${id}"]`)?.classList.add("found")}
+function openModal(title,html){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=html;$("#modalBack").classList.add("show")}
+function inspect(id){sound("click");if(id==="safe"&&!found.has("note")){openModal("The wall safe",`<p>A brass dial guards the safe. It needs a four-digit combination. A clue elsewhere in the study may tell you the year.</p><div class="feedback">The safe is locked.</div>`);return}
+if(id==="safe"){if(!safeOpen){openModal("The wall safe",`<p>Enter the four-digit year from the note.</p><label for="code">COMBINATION</label><input id="code" inputmode="numeric" maxlength="4" placeholder="••••" style="width:100%;padding:12px;background:#0b1118;color:white;border:1px solid #526171;font-size:20px;letter-spacing:8px;text-align:center"><div class="feedback" id="codeFeedback"></div><div class="modal-actions"><button class="gold-btn" id="unlock">Unlock safe</button></div>`);$("#unlock").onclick=()=>{if($("#code").value==="1937"){safeOpen=true;addEvidence("safe");sound("discover");$("#modalBody").innerHTML=`<p>The dial turns. Inside: a narrow ledger and a sealed evidence envelope. The ledger records payments concealed under “C. Wren”. The envelope contains a lab report: the victim’s tea was deliberately adulterated.</p><p style="color:#e8d19a">The initials, appointment, accounts and tampered tea point in the same direction.</p>`;clues.safe.evidence="The safe ledger records concealed payments under C. Wren; the report confirms the tea was deliberately tampered with."}else{$("#codeFeedback").textContent="The dial refuses to turn. Check the note again.";sound("click")}}}else{openModal("The wall safe",`<p>The safe is already open. The ledger records concealed payments under “C. Wren”; the lab report confirms the tea was deliberately tampered with.</p>`)}return}
+let c=clues[id];openModal(c.title,`<p>${c.text}</p><p style="color:#e7d4a7;font-style:italic">Evidence logged in your notebook.</p>`);if(!found.has(id)){addEvidence(id);sound("discover")}}
+document.querySelectorAll(".hotspot").forEach(el=>{el.addEventListener("click",()=>inspect(el.dataset.id));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inspect(el.dataset.id)}})});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");$("#evidencePanel").hidden=t.dataset.tab!=="evidence";$("#suspectsPanel").hidden=t.dataset.tab!=="suspects"}));
+$("#closeModal").onclick=()=>$("#modalBack").classList.remove("show");$("#modalBack").addEventListener("click",e=>{if(e.target===$("#modalBack"))$("#modalBack").classList.remove("show")});
+$("#muteBtn").onclick=()=>{muted=!muted;$("#muteBtn").textContent=muted?"♫ SOUND OFF":"♫ SOUND ON";if(muted)stopAmbience();else startAmbience()};
+document.body.addEventListener("pointerdown",()=>{if(!muted)startAmbience()},{once:true});
+$("#solveBtn").onclick=()=>{openModal("Make your deduction",`<p>Review your notebook, then name the person responsible and the method used.</p><label for="culprit">WHO KILLED THE COLLECTOR?</label><select id="culprit"><option value="">Choose a suspect…</option><option>Clara Wren</option><option>Adrian Blackwood</option><option>Dr. Elias Vale</option></select><label for="method">HOW WAS IT DONE?</label><select id="method"><option value="">Choose the method…</option><option>Poisoned tea</option><option>A staged fall</option><option>An intruder through the window</option></select><div class="feedback" id="verdict"></div><div class="modal-actions"><button class="gold-btn" id="accuse">Present deduction</button></div>`);$("#accuse").onclick=()=>{let right=$("#culprit").value==="Clara Wren"&&$("#method").value==="Poisoned tea";if(right){sound("discover");$("#modalTitle").textContent="CASE CLOSED — THE LAST CUP";$("#modalBody").innerHTML=`<div class="eyebrow">Good ending · The truth comes to light</div><p>“Clara Wren,” Mara says, laying the ledger beside the appointment card. “You had access, a reason to silence him, and a private meeting in this room.”</p><p>The tampered tea, the concealed accounts and the note warning that C. must not find the ledger form a clear chain of evidence. The broken watch was theatre; the locked window was a red herring.</p><p>Confronted with the records, Clara’s story unravels. The authorities take her into custody, and the collector’s missing accounts are recovered. At last, Blackwood House falls quiet.</p><h2 style="margin-top:18px">A careful eye. A sound conclusion.</h2><p style="color:#d4b978">Detective Mara Voss: case closed.</p>`;$("#closeModal").textContent="Close case"}else{sound("click");$("#modalTitle").textContent="THE WRONG CONCLUSION";$("#modalBody").innerHTML=`<div class="eyebrow">Bad ending · The trail goes cold</div><p>Your accusation does not fit all the evidence. The watch, the window and the accounts tell different parts of the story—but one suspect and one method explain them together.</p><p>Return to the study, revisit the notebook and try again. A good detective follows the evidence, not the first theory.</p><div class="modal-actions"><button class="gold-btn" id="retry">Try Again</button></div>`;$("#retry").onclick=()=>{ $("#modalBack").classList.remove("show");$("#closeModal").textContent="Close"}}}};
+</script>
+</body></html>
